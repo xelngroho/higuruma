@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080a09">
+<title>Hiromi Higuruma — Case File 0214</title>
+<meta name="description" content="A dossier on Hiromi Higuruma: defense attorney, special grade, and the domain where evidence is the only weapon.">
+<style>
+  :root{
+    --ink:#080a09;
+    --ink-2:#0d100f;
+    --ink-3:#141816;
+    --bone:#ece5d6;
+    --bone-2:#ddd4c1;
+    --dim:#8e8a7e;
+    --dim-2:#858176;
+    --seal:#bf3b2e;
+    --seal-text:#e2796c;
+    --seal-deep:#8f2a20;
+    --gold:#c0a062;
+    --line:rgba(236,229,214,.13);
+    --line-soft:rgba(236,229,214,.07);
+    --serif:"Noto Serif JP","Noto Serif","Songti SC",Georgia,"Times New Roman",serif;
+    --sans:"Noto Sans JP","Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"JetBrains Mono","Roboto Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+    --pad:clamp(20px,5vw,48px);
+    --maxw:1180px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--bone);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.7;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  body.is-locked{overflow:hidden}
+  img,svg{display:block;max-width:100%}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  ::selection{background:var(--seal);color:#fff}
+
+  /* ── atmosphere ─────────────────────────────────────────── */
+  .grain{
+    position:fixed;inset:0;width:100%;height:100%;
+    pointer-events:none;z-index:60;opacity:.5;
+    contain:strict;will-change:transform;transform:translateZ(0);
+    background-image:radial-gradient(rgba(236,229,214,.06) .5px,transparent .6px);
+    background-size:6px 6px;
+  }
+  .vignette{
+    position:fixed;inset:0;pointer-events:none;z-index:1;
+    background:
+      radial-gradient(120% 80% at 50% 0%,rgba(192,160,98,.06),transparent 60%),
+      radial-gradient(90% 60% at 100% 100%,rgba(191,59,46,.07),transparent 65%),
+      radial-gradient(120% 100% at 0% 40%,rgba(255,255,255,.025),transparent 55%);
+  }
+
+  /* ── progress + header ──────────────────────────────────── */
+  .progress{
+    position:fixed;top:0;left:0;right:0;height:2px;z-index:70;
+    transform-origin:0 50%;transform:scaleX(0);
+    background:linear-gradient(90deg,var(--seal),var(--gold));
+    will-change:transform;
+  }
+  .hdr{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    height:58px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 var(--pad);
+    border-bottom:1px solid transparent;
+    transition:background .4s ease,border-color .4s ease,backdrop-filter .4s ease;
+  }
+  .hdr.is-stuck{
+    background:rgba(8,10,9,.82);
+    border-bottom-color:var(--line-soft);
+    backdrop-filter:blur(14px) saturate(130%);
+    -webkit-backdrop-filter:blur(14px) saturate(130%);
+  }
+  .hdr__id{display:flex;align-items:center;gap:12px;min-width:0}
+  .hdr__meta{display:flex;align-items:center;gap:18px;color:var(--dim)}
+  .mono{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase}
+  .hdr__seal{
+    width:26px;height:26px;flex:0 0 auto;display:grid;place-items:center;
+    background:var(--seal);color:#f6ece1;
+    font-family:var(--serif);font-size:12px;font-weight:700;line-height:1;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);
+  }
+  .hdr__name{font-family:var(--serif);font-size:13px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+  .hdr{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    height:58px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 var(--pad);
+    border-bottom:1px solid transparent;
+    transition:background .4s ease,border-color .4s ease,backdrop-filter .4s ease;
+  }
+  .hdr__meta .mono{font-size:9px;letter-spacing:.18em}
+  .hdr__cta{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--bone);padding:9px 14px;border:1px solid var(--line);
+    transition:border-color .25s,background .25s,color .25s;
+  }
+  .hdr__cta:hover{border-color:var(--seal);background:rgba(191,59,46,.14)}
+  @media(max-width:720px){.hdr__meta{display:none}}
+
+  /* ── shared ─────────────────────────────────────────────── */
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+  .label{
+    font-family:var(--mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--dim);display:flex;align-items:center;gap:12px;
+  }
+  .label::before{content:"";width:26px;height:1px;background:var(--seal);flex:0 0 auto}
+  .sec{padding:clamp(72px,12vw,140px) 0;position:relative;z-index:2}
+  .sec-title{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(30px,5.4vw,54px);line-height:1.08;letter-spacing:-.015em;
+    margin:18px 0 0;max-width:20ch;
+  }
+  .sec-lede{color:var(--dim);max-width:52ch;margin:20px 0 0;font-size:15.5px;line-height:1.75}
+  .sec-head{max-width:var(--maxw);margin:0 auto var(--pad)}
+
+  .reveal{opacity:0;transform:translateY(22px);
+    transition:opacity .9s cubic-bezier(.16,.7,.24,1),transform .9s cubic-bezier(.16,.7,.24,1);
+    transition-delay:var(--d,0ms)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ── hero ───────────────────────────────────────────────── */
+  .hero{
+    position:relative;z-index:2;
+    min-height:100svh;display:flex;align-items:center;
+    padding:112px 0 56px;overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:-20% -10% auto -10%;height:130%;
+    background:radial-gradient(420px 420px at var(--mx,30%) var(--my,30%),rgba(192,160,98,.10),transparent 70%);
+    pointer-events:none;transition:opacity .6s ease;opacity:0;
+  }
+  .hero.spot::before{opacity:1}
+  .hero__grid{
+    display:grid;grid-template-columns:minmax(0,1fr) 268px;
+    gap:clamp(28px,5vw,72px);align-items:end;
+  }
+  .hero__eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;color:var(--dim)}
+  .hero__eyebrow .mono{font-size:9.5px;letter-spacing:.2em}
+  .dot{width:3px;height:3px;background:var(--seal);border-radius:50%;flex:0 0 auto}
+
+  .name{
+    position:relative;
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(56px,13.5vw,148px);
+    line-height:.86;letter-spacing:-.035em;
+    margin:clamp(22px,4vw,34px) 0 0;
+    text-transform:uppercase;
+  }
+  .name span{display:block}
+  .name span:last-child{
+    color:transparent;
+    -webkit-text-stroke:1px rgba(236,229,214,.55);
+  }
+  @supports not ((-webkit-text-stroke:1px red)){
+    .name span:last-child{color:rgba(236,229,214,.5)}
+  }
+
+  .kanji-col{
+    position:absolute;right:-6px;top:-8px;
+    writing-mode:vertical-rl;text-orientation:mixed;
+    font-family:var(--serif);font-size:13px;letter-spacing:.5em;
+    color:var(--dim-2);pointer-events:none;
+  }
+  @media(max-width:900px){.kanji-col{display:none}}
+
+  .hero__sub{
+    margin:clamp(24px,4vw,34px) 0 0;
+    max-width:44ch;color:var(--dim);font-size:15.5px;line-height:1.78;
+  }
+  .hero__sub strong{color:var(--bone);font-weight:500}
+  .no-js .reveal{opacity:1;transform:none}
+  .hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 22px;min-height:48px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+    border:1px solid var(--line);color:var(--bone);
+    transition:background .25s,border-color .25s,color .25s,transform .2s;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:translateY(0)}
+  .btn--solid{background:var(--bone);color:#12140f;border-color:var(--bone)}
+  .btn--solid:hover{background:#fff}
+  .btn--seal{border-color:rgba(191,59,46,.6);color:#f0d9d2;background:rgba(191,59,46,.12)}
+  .btn--seal:hover{background:rgba(191,59,46,.26);border-color:var(--seal)}
+  .btn svg{width:13px;height:13px;flex:0 0 auto}
+  .btn:focus-visible,.chip:focus-visible,.hdr__cta:focus-visible,.stampbtn:focus-visible,.domain__close:focus-visible{
+    outline:2px solid var(--gold);outline-offset:3px;
+  }
+
+  /* exhibit card */
+  .exhibit{
+    position:relative;border:1px solid var(--line);
+    background:linear-gradient(165deg,#111513 0%,#0a0d0b 100%);
+    padding:14px;
+    box-shadow:0 30px 60px -30px #000;
+  }
+  .exhibit__photo{
+    position:relative;aspect-ratio:3/4;overflow:hidden;
+    background:
+      repeating-linear-gradient(135deg,rgba(236,229,214,.045) 0 1px,transparent 1px 7px),
+      radial-gradient(80% 60% at 50% 20%,#1a201d,#0b0e0c 80%);
+    display:grid;place-items:center;
+  }
+  .exhibit__photo .kanji{
+    font-family:var(--serif);font-size:clamp(38px,7vw,58px);
+    writing-mode:vertical-rl;letter-spacing:.24em;
+    color:rgba(236,229,214,.16);
+  }
+  .exhibit__photo::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55));
+  }
+  .exhibit__seal{
+    position:absolute;left:-16px;bottom:26px;z-index:2;
+    width:62px;height:62px;display:grid;place-items:center;
+    background:var(--seal);color:#fbeade;
+    font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:0;line-height:1;
+    writing-mode:vertical-rl;
+    transform:rotate(-7deg);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 8px 22px -8px rgba(0,0,0,.9);
+    opacity:.94;
+  }
+  .exhibit__rows{margin-top:14px;border-top:1px solid var(--line-soft)}
+  .exhibit__row{
+    display:flex;justify-content:space-between;gap:10px;
+    padding:8px 0;border-bottom:1px solid var(--line-soft);
+    font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;
+  }
+  .exhibit__row span:first-child{color:var(--dim-2)}
+  .exhibit__row span:last-child{color:var(--bone);text-align:right}
+  .exhibit__tag{
+    position:absolute;top:-1px;right:14px;
+    font-family:var(--mono);font-size:8px;letter-spacing:.2em;
+    background:var(--seal);color:#fbeade;padding:4px 7px;
+  }
+  @media(max-width:900px){
+    .hero__grid{grid-template-columns:1fr;align-items:start}
+    .exhibit{max-width:280px}
+    .hero{min-height:auto;padding-top:104px}
+  }
+
+  /* ── docket strip ───────────────────────────────────────── */
+  .docket{border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;z-index:2;background:rgba(255,255,255,.012)}
+  .docket__grid{display:grid;grid-template-columns:repeat(4,1fr)}
+  .docket__cell{padding:22px 18px 22px 0;border-right:1px solid var(--line-soft)}
+  .docket__cell:last-child{border-right:0}
+  .docket__cell .mono{color:var(--dim-2);font-size:8.5px;letter-spacing:.2em;display:block;margin-bottom:8px}
+  .docket__cell b{font-family:var(--serif);font-weight:400;font-size:clamp(14px,2vw,18px);letter-spacing:.01em;display:block;line-height:1.25}
+  @media(max-width:760px){
+    .docket__grid{grid-template-columns:1fr 1fr}
+    .docket__cell{border-bottom:1px solid var(--line-soft);padding:18px 14px 18px 0}
+    .docket__cell:nth-child(2n){border-right:0;padding-left:14px}
+    .docket__cell:nth-last-child(-n+2){border-bottom:0}
+  }
+
+  /* ── paper dossier ──────────────────────────────────────── */
+  .record{background:
+      radial-gradient(80% 50% at 50% 0%,rgba(236,229,214,.05),transparent 70%),
+      var(--ink);
+  }
+  .sheet{
+    position:relative;
+    background:linear-gradient(178deg,#f1ebdd 0%,#e7dfcd 100%);
+    color:#191c19;
+    padding:clamp(26px,4.5vw,52px);
+    box-shadow:0 40px 80px -40px #000,0 0 0 1px rgba(0,0,0,.25);
+    margin-top:clamp(26px,4vw,44px);
+  }
+  .sheet::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(circle at 14px 50%,rgba(0,0,0,.10) 0 3px,transparent 3.5px) 0 0/100% 100% no-repeat;
+    opacity:.6;
+  }
+  .sheet__tab{
+    position:absolute;top:-22px;left:clamp(26px,4.5vw,52px);
+    background:#d9cfb8;color:#3a3a32;
+    font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;
+    padding:6px 12px 7px;
+    box-shadow:0 -1px 0 rgba(0,0,0,.12) inset;
+  }
+  .sheet__head{
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;
+    padding-bottom:16px;border-bottom:2px solid #1a1d1a;
+    font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#5c5a50;
+  }
+  .sheet__head strong{
+    font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:.1em;color:#141714;
+  }
+  .sheet__no{margin-left:auto;color:#8a2c22}
+
+  .entries{list-style:none;margin:0;padding:0}
+  .entries li{
+    display:grid;grid-template-columns:86px minmax(0,1fr);
+    gap:clamp(14px,3vw,30px);
+    padding:26px 0;border-bottom:1px solid rgba(26,29,26,.16);
+  }
+  .entries li:last-child{border-bottom:0;padding-bottom:6px}
+  .entries .yr{
+    font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;
+    color:#8a2c22;padding-top:5px;
+  }
+  .entries h3{
+    font-family:var(--serif);font-weight:700;font-size:clamp(18px,2.6vw,23px);
+    margin:0 0 8px;letter-spacing:-.01em;line-height:1.2;
+  }
+  .entries p{margin:0;font-size:14.5px;line-height:1.72;color:#43453e;max-width:62ch}
+  .sheet__foot{
+    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;
+    gap:16px;margin-top:22px;padding-top:20px;border-top:1px solid rgba(26,29,26,.2);
+  }
+  .sheet__sign{display:flex;flex-direction:column;gap:4px}
+  .sheet__sign .mono{font-size:8px;letter-spacing:.2em;color:#6c6a5f}
+  .sheet__sign em{font-family:var(--serif);font-style:italic;font-size:19px;color:#1a1d1a}
+  .sheet__stamp{
+    font-family:var(--serif);font-size:13px;letter-spacing:.28em;color:#8a2c22;
+    border:2px solid #8a2c22;padding:7px 12px 6px;transform:rotate(-4deg);
+    text-transform:uppercase;opacity:.85;
+  }
+  @media(max-width:560px){
+    .entries li{grid-template-columns:1fr;gap:6px}
+    .entries .yr{padding-top:0}
+  }
+
+  /* ── domain panel ───────────────────────────────────────── */
+  .domain-sec{position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .domain-sec::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(60% 80% at 78% 30%,rgba(191,59,46,.16),transparent 62%),
+      radial-gradient(50% 60% at 10% 90%,rgba(192,160,98,.09),transparent 60%);
+  }
+  .domain-sec__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(30px,6vw,80px);align-items:center;position:relative}
+  .domain-sec__kanji{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(64px,16vw,168px);line-height:.9;letter-spacing:.04em;
+    margin:14px 0 0;color:transparent;-webkit-text-stroke:1px rgba(236,229,214,.35);
+    white-space:nowrap;
+  }
+  .domain-sec h2{
+    font-family:var(--serif);font-weight:400;font-size:clamp(26px,4.4vw,44px);
+    margin:18px 0 0;letter-spacing:-.015em;line-height:1.06;
+  }
+  .domain-sec h2 em{font-style:italic;color:var(--gold)}
+  .facts{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+  .facts li{
+    display:flex;justify-content:space-between;gap:16px;align-items:baseline;
+    padding:12px 0;border-bottom:1px solid var(--line-soft);
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
+  }
+  .facts li b{color:var(--bone);font-weight:400;text-align:right;font-family:var(--sans);font-size:12.5px;letter-spacing:.04em;text-transform:none}
+  .facts li b.hot{color:#e2857a}
+  .domain-sec__art{position:relative;display:grid;place-items:center;min-height:280px}
+  .sigil{width:min(100%,380px);height:auto;overflow:visible}
+  .sigil circle,.sigil line,.sigil path,.sigil rect{vector-effect:non-scaling-stroke}
+  .sigil .spin,.sigil .spin-r{transform-origin:190px 190px}
+  .sigil.is-live .spin{animation:spin 64s linear infinite}
+  .sigil.is-live .spin-r{animation:spin 44s linear infinite reverse}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media(max-width:860px){
+    .domain-sec__grid{grid-template-columns:1fr}
+    .domain-sec__art{order:-1;min-height:220px}
+    .sigil{width:min(72%,300px)}
+  }
+
+  /* ── judgment widget ────────────────────────────────────── */
+  .trial{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(22px,4vw,48px);margin-top:clamp(34px,5vw,56px);align-items:start}
+  .bench{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,.008));padding:clamp(18px,3vw,26px)}
+  .bench__head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line-soft)}
+  .bench__head .mono{font-size:8.5px;letter-spacing:.2em;color:var(--dim-2)}
+  .bench__head b{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--bone);font-weight:400}
+  .chips{display:grid;gap:8px;margin-top:14px}
+  .chip{
+    display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;
+    width:100%;text-align:left;padding:13px 14px;min-height:52px;
+    border:1px solid var(--line);background:rgba(255,255,255,.015);
+    transition:border-color .22s,background .22s,transform .18s;
+  }
+  .chip:hover{border-color:rgba(236,229,214,.3);background:rgba(255,255,255,.04)}
+  .chip__box{
+    width:16px;height:16px;border:1px solid rgba(236,229,214,.35);display:grid;place-items:center;
+    transition:background .2s,border-color .2s;
+  }
+  .chip__box svg{width:10px;height:10px;opacity:0;transition:opacity .2s;color:#12140f}
+  .chip[aria-pressed="true"]{border-color:rgba(192,160,98,.55);background:rgba(192,160,98,.09)}
+  .chip[aria-pressed="true"] .chip__box{background:var(--gold);border-color:var(--gold)}
+  .chip[aria-pressed="true"] .chip__box svg{opacity:1}
+  .chip__t{font-size:13.5px;line-height:1.35;color:var(--bone)}
+  .chip__t small{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-2);margin-top:3px}
+  .chip__w{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:#e2857a}
+  .chip__w.pos{color:#a9c7a1}
+
+  .verdict{border:1px solid var(--line);padding:clamp(18px,3vw,26px);position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(191,59,46,.05),transparent 60%)}
+  .verdict__scales{width:100%;height:auto;overflow:visible}
+  .verdict__readout{
+    display:flex;justify-content:space-between;align-items:center;gap:14px;
+    margin-top:6px;padding-top:14px;border-top:1px solid var(--line-soft);
+    font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
+  }
+  .verdict__readout b{font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--bone);font-weight:400}
+  .stampbtn{
+    width:100%;margin-top:16px;padding:16px;min-height:52px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+    border:1px solid var(--bone);background:var(--bone);color:#12140f;
+    transition:background .25s,transform .18s,opacity .25s;
+  }
+  .stampbtn:hover{background:#fff;transform:translateY(-1px)}
+  .stampbtn:active{transform:translateY(0)}
+  .verdict__result{margin-top:18px;min-height:96px;position:relative}
+  .stamp{
+    display:inline-block;font-family:var(--serif);font-weight:700;
+    font-size:clamp(24px,4.6vw,34px);letter-spacing:.16em;line-height:1;
+    color:var(--seal);border:3px solid var(--seal);padding:12px 16px 10px;
+    text-transform:uppercase;transform:rotate(-5deg) scale(.86);opacity:0;
+    transition:opacity .3s ease,transform .45s cubic-bezier(.2,1.6,.4,1);
+    box-shadow:inset 0 0 0 1px rgba(191,59,46,.35);
+  }
+  .stamp.show{opacity:.95;transform:rotate(-5deg) scale(1)}
+  .stamp--free{color:#8fb08a;border-color:#8fb08a;box-shadow:inset 0 0 0 1px rgba(143,176,138,.35)}
+  .stamp--void{color:var(--dim);border-color:rgba(236,229,214,.35);box-shadow:none}
+  .verdict__note{margin:14px 0 0;font-size:13px;line-height:1.6;color:var(--dim);max-width:40ch}
+  .verdict__note strong{color:var(--bone);font-weight:500}
+  @media(max-width:860px){.trial{grid-template-columns:1fr}}
+
+  /* ── techniques ─────────────────────────────────────────── */
+  .tech{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:clamp(30px,4vw,48px)}
+  .tech__card{background:var(--ink);padding:clamp(22px,3vw,32px);position:relative;transition:background .35s ease}
+  .tech__card:hover{background:var(--ink-3)}
+  .tech__icon{width:34px;height:34px;color:var(--gold);margin-bottom:26px;stroke-width:1.15}
+  .tech__no{position:absolute;top:20px;right:22px;font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;color:var(--dim-2)}
+  .tech__card h3{font-family:var(--serif);font-weight:400;font-size:clamp(19px,2.4vw,24px);margin:0 0 6px;line-height:1.2;letter-spacing:-.01em}
+  .tech__jp{font-family:var(--serif);font-size:11.5px;letter-spacing:.24em;color:var(--seal-text);margin:0 0 14px}
+  .tech__card p{margin:0;font-size:13.5px;line-height:1.7;color:var(--dim)}
+  @media(max-width:820px){.tech{grid-template-columns:1fr}}
+
+  /* ── closing ────────────────────────────────────────────── */
+  .closing{padding:clamp(80px,14vw,150px) 0;position:relative;z-index:2;border-top:1px solid var(--line)}
+  .closing blockquote{
+    margin:0;max-width:22ch;
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(28px,6.2vw,64px);line-height:1.14;letter-spacing:-.02em;
+  }
+  .closing blockquote em{font-style:italic;color:var(--gold)}
+  .closing__foot{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:flex-end;margin-top:40px}
+  .closing__attr{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim-2);line-height:2}
+
+  /* ── footer ─────────────────────────────────────────────── */
+  .foot{border-top:1px solid var(--line);padding:34px 0 46px;position:relative;z-index:2}
+  .foot__grid{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:flex-start}
+  .foot p{margin:0;font-size:11.5px;line-height:1.8;color:var(--dim-2);max-width:56ch}
+  .foot .mono{font-size:8.5px;letter-spacing:.2em;color:var(--dim-2)}
+  .totop{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);padding:10px 0;transition:color .25s}
+  .totop:hover{color:var(--bone)}
+
+  /* ── domain overlay ─────────────────────────────────────── */
+  .domain{
+    position:fixed;inset:0;z-index:90;display:grid;place-items:center;
+    padding:24px;text-align:center;
+    background:radial-gradient(70% 70% at 50% 45%,#1a0d0b 0%,#0a0807 55%,#050505 100%);
+    opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s;
+  }
+  .domain.is-open{opacity:1;visibility:visible}
+  .domain__rays{
+    position:absolute;inset:-30%;
+    background:conic-gradient(from 0deg,transparent 0 8deg,rgba(191,59,46,.10) 8deg 9deg,transparent 9deg 20deg);
+    opacity:0;transition:opacity 1.2s ease;animation:spin 90s linear infinite;
+    animation-play-state:paused;
+  }
+  .domain.is-open .domain__rays{opacity:1;animation-play-state:running}
+  .domain__inner{position:relative;max-width:560px}
+  .domain__kanji{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(64px,20vw,150px);line-height:1;margin:18px 0 0;
+    letter-spacing:.06em;
+    color:transparent;-webkit-text-stroke:1px rgba(236,229,214,.6);
+    opacity:0;transform:scale(1.14);transition:opacity .7s ease,transform 1.2s cubic-bezier(.16,.8,.2,1);
+  }
+  .domain.is-open .domain__kanji{opacity:1;transform:scale(1)}
+  .domain__en{
+    font-family:var(--mono);font-size:10px;letter-spacing:.4em;text-transform:uppercase;
+    color:var(--seal-text);margin:16px 0 0;
+    opacity:0;transform:translateY(10px);transition:all .6s ease .35s;
+  }
+  .domain__quote{
+    font-family:var(--serif);font-size:clamp(15px,2.6vw,19px);line-height:1.7;
+    color:rgba(236,229,214,.72);margin:26px auto 0;max-width:34ch;
+    opacity:0;transform:translateY(10px);transition:all .6s ease .55s;
+  }
+  .domain.is-open .domain__en,.domain.is-open .domain__quote{opacity:1;transform:none}
+  .domain__close{
+    position:absolute;top:18px;right:18px;z-index:2;
+    width:44px;height:44px;display:grid;place-items:center;
+    border:1px solid rgba(236,229,214,.22);color:var(--bone);
+    transition:background .25s,border-color .25s;
+  }
+  .domain__close:hover{background:rgba(255,255,255,.08);border-color:rgba(236,229,214,.5)}
+  .domain__rule{width:56px;height:1px;background:var(--seal);margin:0 auto;opacity:0;transition:opacity .8s ease .8s}
+  .domain.is-open .domain__rule{opacity:1}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+    .reveal{opacity:1;transform:none}
+    .stamp{opacity:.95;transform:rotate(-5deg) scale(1)}
+  }
+</style>
+</head>
+<body class="no-js">
+<script>document.body.classList.remove('no-js');</script>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="hdr" id="hdr">
+  <div class="hdr__id">
+    <div class="hdr__seal" aria-hidden="true">車</div>
+    <div>
+      <div class="hdr__name">Higuruma</div>
+      <div class="mono" style="color:var(--dim-2);font-size:8px;letter-spacing:.24em">Defendant file</div>
+    </div>
+  </div>
+  <div class="hdr__meta">
+    <span class="mono">Tokyo District Court</span>
+    <span class="mono" style="color:var(--dim-2)">No. 0214–A</span>
+  </div>
+  <button class="hdr__cta" data-domain-open>Enter the domain</button>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero__grid">
+        <div>
+          <div class="hero__eyebrow reveal">
+            <span class="mono">Case file 0214</span>
+            <span class="dot" aria-hidden="true"></span>
+            <span class="mono">Classification — special grade</span>
+          </div>
+
+          <h1 class="name reveal" style="--d:80ms">
+            <span>Hiromi</span>
+            <span>Higuruma</span>
+            <span class="kanji-col" aria-hidden="true">日車寛見</span>
+          </h1>
+
+          <p class="hero__sub reveal" style="--d:160ms">
+            Defense attorney. Special grade. The man who put the law itself on trial —
+            and built a <strong>courtroom with no appeal</strong>.
+          </p>
+
+          <div class="hero__actions reveal" style="--d:240ms">
+            <a class="btn btn--solid" href="#record">
+              Read the record
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5"/></svg>
+            </a>
+            <button class="btn btn--seal" data-domain-open>
+              誅伏賜死 — enter
+            </button>
+          </div>
+        </div>
+
+        <aside class="exhibit reveal" style="--d:300ms" aria-label="Case exhibit">
+          <span class="exhibit__tag">Exhibit A</span>
+          <div class="exhibit__photo">
+            <span class="kanji" aria-hidden="true">日車寛見</span>
+            <span class="exhibit__seal" aria-label="Seal">死刑</span>
+          </div>
+          <div class="exhibit__rows">
+            <div class="exhibit__row"><span>File</span><span>0214–A</span></div>
+            <div class="exhibit__row"><span>Court</span><span>Tokyo District</span></div>
+            <div class="exhibit__row"><span>Counsel</span><span>Pro se</span></div>
+            <div class="exhibit__row"><span>Status</span><span style="color:#e2857a">Sentenced</span></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCKET -->
+  <section class="docket" aria-label="Docket summary">
+    <div class="wrap">
+      <div class="docket__grid">
+        <div class="docket__cell"><span class="mono">Grade</span><b>Special Grade</b></div>
+        <div class="docket__cell"><span class="mono">Technique</span><b>Executioner's Sword</b></div>
+        <div class="docket__cell"><span class="mono">Domain</span><b>Deadly Sentencing</b></div>
+        <div class="docket__cell"><span class="mono">Affiliation</span><b>Independent</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECORD -->
+  <section class="sec record" id="record">
+    <div class="wrap">
+      <div class="sec-head reveal" style="padding:0">
+        <span class="label">I — The record</span>
+        <h2 class="sec-title">Four hearings, one verdict.</h2>
+        <p class="sec-lede">
+          He was never a sorcerer who happened to be a lawyer. He was a lawyer
+          who happened to be a weapon.
+        </p>
+      </div>
+
+      <article class="sheet reveal" style="--d:80ms">
+        <span class="sheet__tab">File 0214</span>
+        <div class="sheet__head">
+          <span>In the matter of</span>
+          <strong>H. Higuruma</strong>
+          <span class="sheet__no">No. 0214–A</span>
+        </div>
+
+        <ol class="entries">
+          <li>
+            <span class="yr">Before</span>
+            <div>
+              <h3>The attorney</h3>
+              <p>A public defender in Tokyo with a record that looked like a miracle and felt like a joke. He won cases for people the system had already decided to bury — and watched the same system let worse men walk out clean.</p>
+            </div>
+          </li>
+          <li>
+            <span class="yr">The turn</span>
+            <div>
+              <h3>The courtroom</h3>
+              <p>During a trial, his cursed energy woke up. The gavel came down and the room stopped being a courtroom. It became a sentence — and he was no longer arguing for a client.</p>
+            </div>
+          </li>
+          <li>
+            <span class="yr">Culling game</span>
+            <div>
+              <h3>The player</h3>
+              <p>He entered the game without a team, without a plan, and without mercy. Points piled up fast enough to make special grades nervous, and every opponent was just another case to close.</p>
+            </div>
+          </li>
+          <li>
+            <span class="yr">Shinjuku</span>
+            <div>
+              <h3>The verdict</h3>
+              <p>He brought his domain to the fight that actually mattered, and paid for it with everything he had left. The court adjourned. The record stayed open.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="sheet__foot">
+          <div class="sheet__sign">
+            <span class="mono">Signed for the court</span>
+            <em>The Judgeman</em>
+          </div>
+          <span class="sheet__stamp">On the record</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- DOMAIN -->
+  <section class="sec domain-sec" id="domain-section">
+    <div class="wrap">
+      <div class="domain-sec__grid">
+        <div>
+          <span class="label reveal">II — Domain expansion</span>
+          <p class="domain-sec__kanji reveal" style="--d:60ms" aria-hidden="true">誅伏賜死</p>
+          <h2 class="reveal" style="--d:120ms">Deadly <em>Sentencing</em></h2>
+          <p class="sec-lede reveal" style="--d:180ms">
+            A courtroom with no appeal. The Judgeman presides, evidence is the only currency,
+            and the guilty are stripped of their cursed technique before the blade falls.
+          </p>
+          <ul class="facts reveal" style="--d:240ms">
+            <li><span>Sure-hit</span><b>Judgment, not damage</b></li>
+            <li><span>Rule</span><b>Evidence only</b></li>
+            <li><span>Penalty</span><b class="hot">Confiscation + death</b></li>
+          </ul>
+          <div class="hero__actions reveal" style="--d:300ms;margin-top:28px">
+            <button class="btn btn--seal" data-domain-open>
+              Enter the domain
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="domain-sec__art reveal" style="--d:140ms" aria-hidden="true">
+          <svg class="sigil" viewBox="0 0 380 380" fill="none" stroke="rgba(236,229,214,.4)">
+            <circle cx="190" cy="190" r="186" stroke="rgba(236,229,214,.12)"/>
+            <circle cx="190" cy="190" r="150" stroke="rgba(236,229,214,.18)"/>
+            <g class="spin">
+              <circle cx="190" cy="190" r="150" stroke-dasharray="1 11" stroke-width="2"/>
+            </g>
+            <g class="spin-r">
+              <circle cx="190" cy="190" r="118" stroke="rgba(191,59,46,.45)" stroke-dasharray="26 14"/>
+            </g>
+            <circle cx="190" cy="190" r="88" stroke="rgba(236,229,214,.22)"/>
+            <path d="M190 96v188M118 190h144" stroke="rgba(236,229,214,.10)"/>
+            <g stroke="rgba(236,229,214,.55)">
+              <path d="M190 60v26M190 294v26M60 190h26M294 190h26"/>
+            </g>
+            <g fill="rgba(191,59,46,.9)" stroke="none">
+              <circle cx="190" cy="60" r="2.4"/><circle cx="190" cy="320" r="2.4"/>
+              <circle cx="60" cy="190" r="2.4"/><circle cx="320" cy="190" r="2.4"/>
+            </g>
+            <g stroke="rgba(236,229,214,.5)" stroke-width="1.2">
+              <path d="M190 122v136"/>
+              <path d="M122 150h136"/>
+              <path d="M122 150l-18 34h36z"/>
+              <path d="M258 150l-18 34h36z"/>
+              <path d="M110 196a32 22 0 0 0 64 0" stroke="rgba(191,59,46,.85)"/>
+              <path d="M246 196a32 22 0 0 0 64 0" stroke="rgba(191,59,46,.85)"/>
+            </g>
+            <text x="190" y="232" text-anchor="middle" font-family="Georgia,serif" font-size="15" letter-spacing="6" fill="rgba(236,229,214,.45)" stroke="none">0214</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JUDGEMAN -->
+  <section class="sec" id="judgeman">
+    <div class="wrap">
+      <div class="sec-head reveal" style="padding:0">
+        <span class="label">III — Shikigami · 審判者</span>
+        <h2 class="sec-title">Present your evidence.</h2>
+        <p class="sec-lede">
+          The Judgeman does not argue. It weighs. Load the record, then let the court decide —
+          and see what a guilty verdict costs.
+        </p>
+      </div>
+
+      <div class="trial">
+        <div class="bench reveal" style="--d:60ms">
+          <div class="bench__head">
+            <span class="mono">Case 0214–B · People v. You</span>
+            <b id="exhibitCount">0 / 4 exhibits</b>
+          </div>
+          <div class="chips" id="chips">
+            <button class="chip" aria-pressed="false" data-w="-50">
+              <span class="chip__box" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5 4.8 9 10 3.2"/></svg></span>
+              <span class="chip__t">A signed confession<small>Prosecution exhibit</small></span>
+              <span class="chip__w">−50</span>
+            </button>
+            <button class="chip" aria-pressed="false" data-w="-20">
+              <span class="chip__box" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5 4.8 9 10 3.2"/></svg></span>
+              <span class="chip__t">A hostile witness<small>Testimony</small></span>
+              <span class="chip__w">−20</span>
+            </button>
+            <button class="chip" aria-pressed="false" data-w="40">
+              <span class="chip__box" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5 4.8 9 10 3.2"/></svg></span>
+              <span class="chip__t">A forged ledger<small>Defense exhibit</small></span>
+              <span class="chip__w pos">+40</span>
+            </button>
+            <button class="chip" aria-pressed="false" data-w="30">
+              <span class="chip__box" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6.5 4.8 9 10 3.2"/></svg></span>
+              <span class="chip__t">An unbroken alibi<small>Witness statement</small></span>
+              <span class="chip__w pos">+30</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="verdict reveal" style="--d:140ms">
+          <svg class="verdict__scales" viewBox="0 0 520 260" role="img" aria-label="Scales weighing the evidence">
+            <g transform="translate(260,42)">
+              <line x1="0" y1="0" x2="0" y2="186" stroke="rgba(236,229,214,.22)" stroke-width="1"/>
+              <path d="M-58 186h116" stroke="rgba(236,229,214,.3)" stroke-width="1"/>
+              <path d="M-34 186l10 10h48l10-10" stroke="rgba(236,229,214,.18)" stroke-width="1"/>
+              <circle cx="0" cy="0" r="5" fill="rgba(192,160,98,.9)"/>
+              <circle cx="0" cy="0" r="11" stroke="rgba(192,160,98,.35)" stroke-width="1"/>
+              <g id="beamGroup" style="transform-origin:0px 0px">
+                <line id="beamLine" x1="-170" y1="0" x2="170" y2="0" stroke="rgba(236,229,214,.55)" stroke-width="1.2"/>
+                <circle id="pivotDotL" r="3.2" fill="rgba(236,229,214,.8)"/>
+                <circle id="pivotDotR" r="3.2" fill="rgba(236,229,214,.8)"/>
+              </g>
+              <g id="panLeft"></g>
+              <g id="panRight"></g>
+            </g>
+          </svg>
+
+          <div class="verdict__readout">
+            <span>Weight of evidence</span>
+            <b id="weightOut">0</b>
+          </div>
+
+          <button class="stampbtn" id="judgeBtn">Deliver judgment</button>
+
+          <div class="verdict__result" aria-live="polite">
+            <span class="stamp" id="stamp">Guilty</span>
+            <p class="verdict__note" id="verdictNote"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNIQUES -->
+  <section class="sec" id="techniques" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal" style="padding:0">
+        <span class="label">IV — Cursed technique</span>
+        <h2 class="sec-title">Three instruments of the court.</h2>
+      </div>
+
+      <div class="tech">
+        <article class="tech__card reveal" style="--d:0ms">
+          <span class="tech__no">01</span>
+          <svg class="tech__icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true">
+            <path d="M20 4v26"/><path d="M13 30h14"/><path d="M20 9l9 3-4 3 4 3-9 3"/><path d="M20 9l-9 3 4 3-4 3 9 3"/>
+            <path d="M17 34h6" stroke-width="2"/>
+          </svg>
+          <h3>Executioner's Sword</h3>
+          <p class="tech__jp">執行者の剣</p>
+          <p>A blade that only exists for the guilty. Once the verdict lands it cuts through technique, defense and doubt.</p>
+        </article>
+
+        <article class="tech__card reveal" style="--d:80ms">
+          <span class="tech__no">02</span>
+          <svg class="tech__icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true">
+            <rect x="9" y="14" width="22" height="17" rx="1"/>
+            <path d="M15 14v-3a5 5 0 0 1 10 0v3"/><path d="M20 20v5"/>
+          </svg>
+          <h3>Confiscation</h3>
+          <p class="tech__jp">没収</p>
+          <p>The guilty party's cursed technique is seized by the court before sentencing. No appeal, no exceptions.</p>
+        </article>
+
+        <article class="tech__card reveal" style="--d:160ms">
+          <span class="tech__no">03</span>
+          <svg class="tech__icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true">
+            <path d="M20 5l13 4v10c0 8-5.5 13.5-13 16C12.5 32.5 7 27 7 19V9z"/>
+            <path d="M14 20l4 4 8-9"/>
+          </svg>
+          <h3>Deadly Sentencing</h3>
+          <p class="tech__jp">誅伏賜死</p>
+          <p>The domain. A closed trial where the sure-hit is not damage — it is judgment itself.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="closing">
+    <div class="wrap">
+      <span class="label reveal">Closing argument · 最終弁論</span>
+      <blockquote class="reveal" style="--d:80ms">
+        The law never asks what is <em>just</em>. It asks what can be <em>proven</em>.
+      </blockquote>
+      <div class="closing__foot reveal" style="--d:160ms">
+        <div class="closing__attr">
+          Case 0214 — adjourned<br>
+          The court retains the record
+        </div>
+        <button class="btn" data-domain-open>Reopen the domain</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <div class="mono" style="margin-bottom:10px">Unofficial fan tribute</div>
+        <p>
+          Jujutsu Kaisen and Hiromi Higuruma are created by Gege Akutami.
+          This page is a fan-made design study with no affiliation to the rights holders.
+          Contains spoilers through the Shinjuku Showdown.
+        </p>
+      </div>
+      <a class="totop" href="#top">
+        Back to the file
+        <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 14V3M3.5 7.5 8 3l4.5 4.5"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- DOMAIN OVERLAY -->
+<div class="domain" id="domain" role="dialog" aria-modal="true" aria-labelledby="domainEn" aria-hidden="true">
+  <div class="domain__rays" aria-hidden="true"></div>
+  <button class="domain__close" id="domainClose" aria-label="Close domain">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg>
+  </button>
+  <div class="domain__inner">
+    <p class="label" style="justify-content:center">Domain expansion</p>
+    <p class="domain__kanji" aria-hidden="true">誅伏賜死</p>
+    <p class="domain__en" id="domainEn">Deadly Sentencing</p>
+    <div class="domain__rule" aria-hidden="true"></div>
+    <p class="domain__quote">
+      The court is now in session. All cursed techniques are subject to forfeiture.
+      Present your evidence — or be judged without it.
+    </p>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── scroll progress + sticky header ─────────────────────── */
+  var progress = document.getElementById('progress');
+  var hdr = document.getElementById('hdr');
+
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, h.scrollTop / max)) : 0;
+    progress.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    hdr.classList.toggle('is-stuck', h.scrollTop > 24);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  onScroll();
+
+  /* ── reveal on scroll ───────────────────────────────────── */
+  var reveals = document.querySelectorAll('.reveal');
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ── hero spotlight (pointer devices only) ──────────────── */
+  var hero = document.querySelector('.hero');
+  if (hero && window.matchMedia('(hover:hover) and (pointer:fine)').matches && !reduceMotion) {
+    hero.classList.add('spot');
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      hero.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    });
+  }
+
+  /* ── sigil animation only while it is on screen ─────────── */
+  var sigil = document.querySelector('.sigil');
+  if (sigil && 'IntersectionObserver' in window && !reduceMotion) {
+    var sio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { sigil.classList.toggle('is-live', e.isIntersecting); });
+    }, { threshold: 0.05 });
+    sio.observe(sigil);
+  }
+
+  /* ── domain overlay ─────────────────────────────────────── */
+  var domain = document.getElementById('domain');
+  var closeBtn = document.getElementById('domainClose');
+  var lastFocus = null;
+
+  function openDomain(trigger) {
+    lastFocus = trigger || document.activeElement;
+    domain.classList.add('is-open');
+    domain.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('is-locked');
+    window.setTimeout(function () { closeBtn.focus(); }, 60);
+  }
+  function closeDomain() {
+    domain.classList.remove('is-open');
+    domain.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('is-locked');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  document.querySelectorAll('[data-domain-open]').forEach(function (b) {
+    b.addEventListener('click', function () { openDomain(b); });
+  });
+  closeBtn.addEventListener('click', closeDomain);
+  domain.addEventListener('click', function (e) {
+    if (e.target === domain) closeDomain();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && domain.classList.contains('is-open')) closeDomain();
+    if (e.key === 'Tab' && domain.classList.contains('is-open')) {
+      e.preventDefault();
+      closeBtn.focus();
+    }
+  });
+
+  /* ── judgment widget ────────────────────────────────────── */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var beamGroup = document.getElementById('beamGroup');
+  var beamLine = document.getElementById('beamLine');
+  var dotL = document.getElementById('pivotDotL');
+  var dotR = document.getElementById('pivotDotR');
+  var panLeft = document.getElementById('panLeft');
+  var panRight = document.getElementById('panRight');
+  var weightOut = document.getElementById('weightOut');
+  var exhibitCount = document.getElementById('exhibitCount');
+  var judgeBtn = document.getElementById('judgeBtn');
+  var stamp = document.getElementById('stamp');
+  var note = document.getElementById('verdictNote');
+
+  var L = 170;          // beam half-length
+  var DROP = 62;        // chain length
+  var PAN = 34;         // pan half-width
+
+  function panMarkup(x, y, color, label) {
+    var ty = y + 8;
+    return '' +
+      '<line x1="' + x + '" y1="' + y + '" x2="' + x + '" y2="' + ty + '" stroke="rgba(236,229,214,.32)" stroke-width="1"/>' +
+      '<path d="M' + (x - PAN) + ' ' + ty + ' Q' + x + ' ' + (ty + 20) + ' ' + (x + PAN) + ' ' + ty +
+        '" fill="none" stroke="' + color + '" stroke-width="1.2"/>' +
+      '<path d="M' + (x - PAN) + ' ' + ty + 'h' + (PAN * 2) + '" stroke="' + color + '" stroke-width="1.2"/>' +
+      '<text x="' + x + '" y="' + (ty + 40) + '" text-anchor="middle" font-family="ui-monospace,monospace" ' +
+        'font-size="8" letter-spacing="2" fill="rgba(236,229,214,.42)">' + label + '</text>';
+  }
+
+  function setBeam(weight) {
+    var angle = (weight / 100) * 15;
+    var rad = angle * Math.PI / 180;
+    var lx = -L * Math.cos(rad), ly = -L * Math.sin(rad);
+    var rx = L * Math.cos(rad), ry = L * Math.sin(rad);
+
+    beamLine.setAttribute('x1', lx.toFixed(2));
+    beamLine.setAttribute('y1', ly.toFixed(2));
+    beamLine.setAttribute('x2', rx.toFixed(2));
+    beamLine.setAttribute('y2', ry.toFixed(2));
+    dotL.setAttribute('cx', lx.toFixed(2));
+    dotL.setAttribute('cy', ly.toFixed(2));
+    dotR.setAttribute('cx', rx.toFixed(2));
+    dotR.setAttribute('cy', ry.toFixed(2));
+
+    panLeft.innerHTML = panMarkup(lx, ly + DROP, 'rgba(191,59,46,.85)', 'PROSECUTION');
+    panRight.innerHTML = panMarkup(rx, ry + DROP, 'rgba(192,160,98,.85)', 'DEFENSE');
+  }
+
+  function currentWeight() {
+    return chips.reduce(function (sum, c) {
+      return sum + (c.getAttribute('aria-pressed') === 'true' ? Number(c.dataset.w) : 0);
+    }, 0);
+  }
+
+  function refresh() {
+    var w = currentWeight();
+    setBeam(w);
+    weightOut.textContent = (w > 0 ? '+' : '') + w;
+    var on = chips.filter(function (c) { return c.getAttribute('aria-pressed') === 'true'; }).length;
+    exhibitCount.textContent = on + ' / ' + chips.length + ' exhibits';
+    // clear any stale verdict when evidence changes
+    stamp.classList.remove('show');
+    note.textContent = '';
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var pressed = chip.getAttribute('aria-pressed') === 'true';
+      chip.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+      refresh();
+    });
+  });
+
+  var VERDICTS = {
+    guilty: {
+      label: 'Guilty',
+      cls: '',
+      note: '<strong>Confiscation ordered.</strong> Your cursed technique is sealed by the court. The Executioner\'s Sword is drawn — and it will only cut you.'
+    },
+    free: {
+      label: 'Not guilty',
+      cls: 'stamp--free',
+      note: '<strong>The accused is released.</strong> The evidence does not support the charge. The court has no further questions.'
+    },
+    retrial: {
+      label: 'Mistrial',
+      cls: 'stamp--void',
+      note: '<strong>The Judgeman will not decide for you.</strong> The record is too thin. Bring more evidence to the bench.'
+    }
+  };
+
+  judgeBtn.addEventListener('click', function () {
+    var w = Math.round(currentWeight());
+    var v = w <= -30 ? VERDICTS.guilty : (w >= 30 ? VERDICTS.free : VERDICTS.retrial);
+
+    // stamp immediately: never gate the verdict on a timer that can be throttled
+    deliver(w, v);
+  });
+
+  function deliver(w, v) {
+    // reset, set the new verdict, then apply 'show' after a forced style flush
+    // so the stamp animation replays every time. No rAF/timer dependency: the
+    // verdict lands even when animation frames are throttled offscreen.
+    stamp.classList.remove('show');
+    stamp.textContent = v.label;
+    stamp.className = ('stamp ' + v.cls).trim();
+    note.innerHTML = v.note;
+    void stamp.offsetWidth;
+    stamp.classList.add('show');
+
+    if (!reduceMotion && v === VERDICTS.guilty) {
+      // a small, non-violent settle: the beam swings then re-centres on the verdict
+      var t0 = performance.now();
+      (function swing(now) {
+        var t = Math.min(1, (now - t0) / 700);
+        var overshoot = Math.sin(t * Math.PI * 3) * (1 - t) * 6;
+        setBeam(w + overshoot);
+        if (t < 1) requestAnimationFrame(swing);
+        else setBeam(w);
+      })(t0);
+    }
+  }
+
+  refresh();
+})();
+</script>
+</body>
+</html>
